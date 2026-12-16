@@ -1,0 +1,21 @@
+.navbar {
+  height: 139px;
+  width: 100%;
+  background: var(--surface-nav);
+  display: flex;
+  align-items: center;
+  padding: 0 80px;
+  border-bottom: 1px solid var(--border);
+}
+
+.logo {
+  width: 109px;
+  display: flex;
+  align-items: center;
+}
+
+.logo img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
