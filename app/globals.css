@@ -1,16 +1,162 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* =====================================
+     PRIMARY GRADIENT
+  ===================================== */
+
+  --gradient-primary: linear-gradient(
+    90deg,
+    #a43df5 0%,
+    #754bfa 45%,
+    #16b5ff 100%
+  );
+
+  --gradient-page: radial-gradient(
+    ellipse at 80% 55%,
+    #21174d 0%,
+    #100d2c 37%,
+    #090817 75%
+  );
+
+  --gradient-work-card: linear-gradient(
+    135deg,
+    #21174d 0%,
+    #14132d 100%
+  );
+
+  /* =====================================
+     PRIMARY COLORS
+  ===================================== */
+
+  --primary: #7c3aed;
+  --primary-hover: #6d28d9;
+  --primary-lighter: #f3e8ff;
+
+  --accent-cyan: #00d5ff;
+  --accent-purple: #754bfa;
+
+  /* =====================================
+     GLOBAL BACKGROUND COLORS
+  ===================================== */
+
+  --background: #f8fafc;
+  --surface: #ffffff;
+  --surface-nav: #000000;
+
+  /* =====================================
+     PORTFOLIO BACKGROUND COLORS
+  ===================================== */
+
+  --portfolio-bg-main: #090817;
+  --portfolio-bg-secondary: #100e25;
+
+  --portfolio-card-bg: #121229;
+
+  --portfolio-image-bg: rgba(12, 10, 32, 0.65);
+
+  /* =====================================
+     GLOBAL TEXT COLORS
+  ===================================== */
+
+  --foreground: #1e293b;
+
+  --text-primary: #1e293b;
+  --text-secondary: #64748b;
+  --text-muted: #94a3b8;
+
+  /* =====================================
+     PORTFOLIO TEXT COLORS
+  ===================================== */
+
+  --portfolio-heading: #ffffff;
+  --portfolio-hero-heading: #f8f8ff;
+
+  --portfolio-text-primary: #e0dff0;
+  --portfolio-text-secondary: #c7c8d9;
+
+  --portfolio-accent-text: #00d5ff;
+
+  /* =====================================
+     BORDER COLORS
+  ===================================== */
+
+  --border: #e2e8f0;
+
+  --portfolio-border: #29294d;
+  --portfolio-border-light: #393068;
+  --portfolio-border-image: #6650a8;
+
+  --portfolio-border-hover: #754bfa;
+
+  /* =====================================
+     NAVBAR COLORS
+  ===================================== */
+
+  --nav-text: #64748b;
+  --nav-hover: #7c3aed;
+
+  /* =====================================
+     BUTTON COLORS
+  ===================================== */
+
+  --button-bg: #7c3aed;
+  --button-hover: #8f2284;
+  --button-text: #ffffff;
+
+  /* =====================================
+     SHADOW COLORS
+  ===================================== */
+
+  --shadow-primary: rgba(124, 58, 237, 0.3);
+
+  --shadow-image: rgba(81, 46, 166, 0.1);
+
+  --shadow-image-placeholder: rgba(172, 158, 204, 0.1);
+
+  /* =====================================
+     BUTTON SHADOWS
+  ===================================== */
+
+  --shadow-button-hover:
+    0 10px 25px var(--shadow-primary);
+
+  --shadow-contact-hover:
+    0 8px 20px var(--shadow-primary);
+
+  /* =====================================
+     IMAGE SHADOWS
+  ===================================== */
+
+  --shadow-image-container:
+    0 20px 60px var(--shadow-image);
+
+  --shadow-image-box:
+    0 20px 60px var(--shadow-image-placeholder);
+
+  /* =====================================
+     BORDER RADIUS
+  ===================================== */
+
+  --radius-sm: 8px;
+  --radius-lg: 16px;
 }
+
+/* =====================================
+   TAILWIND THEME
+===================================== */
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
+
+/* =====================================
+   DARK MODE
+===================================== */
 
 @media (prefers-color-scheme: dark) {
   :root {
@@ -19,8 +165,13 @@
   }
 }
 
+/* =====================================
+   GLOBAL BODY
+===================================== */
+
 body {
   background: var(--background);
   color: var(--foreground);
+
   font-family: Arial, Helvetica, sans-serif;
 }
