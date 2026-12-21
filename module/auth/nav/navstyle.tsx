@@ -3,7 +3,9 @@
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Link from "@mui/material/Link";
+
 import { styled } from "@mui/material/styles";
+
 
 /* =====================================
    NAVBAR
@@ -11,13 +13,12 @@ import { styled } from "@mui/material/styles";
 
 export const NavbarWrapper = styled("nav")(({ theme }) => ({
   width: "100%",
-  height: "139px",
+  height: "99px",
 
-   /* STICKY NAVBAR */
   position: "sticky",
   top: 0,
   zIndex: 1200,
-  
+
   backgroundColor: "var(--surface-nav)",
   borderBottom: "1px solid var(--text-primary)",
 
@@ -33,19 +34,18 @@ export const NavbarWrapper = styled("nav")(({ theme }) => ({
   },
 
   [theme.breakpoints.down("md")]: {
-    height: "auto",
-    minHeight: "90px",
-    padding: "20px 24px",
-    flexWrap: "wrap",
-    justifyContent: "space-between",
-    gap: "20px",
+    height: "80px",
+    padding: "0 24px",
+    flexWrap: "nowrap",
+    gap: "0",
   },
 
   [theme.breakpoints.down("sm")]: {
-    padding: "16px",
-    gap: "16px",
+    height: "70px",
+    padding: "0 16px",
   },
 }));
+
 
 /* =====================================
    LOGO CONTAINER
@@ -63,13 +63,18 @@ export const LogoContainer = styled(Box)(({ theme }) => ({
     height: "auto",
   },
 
+  [theme.breakpoints.down("md")]: {
+    width: "105px",
+  },
+
   [theme.breakpoints.down("sm")]: {
     width: "90px",
   },
 }));
 
+
 /* =====================================
-   NAVIGATION LINKS
+   DESKTOP NAVIGATION LINKS
 ===================================== */
 
 export const NavLinks = styled("ul")(({ theme }) => ({
@@ -91,17 +96,10 @@ export const NavLinks = styled("ul")(({ theme }) => ({
   },
 
   [theme.breakpoints.down("md")]: {
-    order: 3,
-    flex: "0 0 100%",
-    justifyContent: "center",
-    flexWrap: "wrap",
-    gap: "24px",
-  },
-
-  [theme.breakpoints.down("sm")]: {
-    gap: "12px 18px",
+    display: "none",
   },
 }));
+
 
 /* =====================================
    INDIVIDUAL NAVIGATION LINK
@@ -109,6 +107,7 @@ export const NavLinks = styled("ul")(({ theme }) => ({
 
 export const NavLink = styled(Link)(({ theme }) => ({
   fontSize: "22px",
+
   color: "var(--nav-text)",
   textDecoration: "none",
 
@@ -124,23 +123,16 @@ export const NavLink = styled(Link)(({ theme }) => ({
   [theme.breakpoints.down("lg")]: {
     fontSize: "18px",
   },
-
-  [theme.breakpoints.down("md")]: {
-    fontSize: "16px",
-  },
-
-  [theme.breakpoints.down("sm")]: {
-    fontSize: "14px",
-  },
 }));
+
 
 /* =====================================
    GET QUOTE BUTTON
 ===================================== */
 
 export const QuoteButton = styled(Button)(({ theme }) => ({
-  width: "174px",
-  height: "69px",
+  width: "144px",
+  height: "59px",
 
   flexShrink: 0,
 
@@ -157,12 +149,14 @@ export const QuoteButton = styled(Button)(({ theme }) => ({
 
   boxShadow: "none",
 
-  transition: "transform 0.3s ease, box-shadow 0.3s ease",
+  transition:
+    "transform 0.3s ease, box-shadow 0.3s ease",
 
   "&:hover": {
     background: "var(--gradient-primary)",
     transform: "translateY(-2px)",
-    boxShadow: "0 8px 20px rgba(124, 58, 237, 0.3)",
+    boxShadow:
+      "0 8px 20px rgba(124, 58, 237, 0.3)",
   },
 
   [theme.breakpoints.down("lg")]: {
@@ -172,14 +166,120 @@ export const QuoteButton = styled(Button)(({ theme }) => ({
   },
 
   [theme.breakpoints.down("md")]: {
-    width: "145px",
+    display: "none",
+  },
+}));
+
+
+/* =====================================
+   MOBILE HAMBURGER BUTTON
+===================================== */
+
+export const MobileMenuButton = styled(Box)(({ theme }) => ({
+  display: "none",
+
+  alignItems: "center",
+  justifyContent: "center",
+
+  [theme.breakpoints.down("md")]: {
+    display: "flex",
+  },
+}));
+
+
+/* =====================================
+   MOBILE MENU CONTAINER
+===================================== */
+
+export const MobileMenuContainer = styled(Box)(() => ({
+  width: "100%",
+  height: "100%",
+
+  padding: "20px",
+
+  boxSizing: "border-box",
+
+  display: "flex",
+  flexDirection: "column",
+
+  backgroundColor: "var(--surface-nav)",
+}));
+
+
+/* =====================================
+   MOBILE MENU HEADER
+===================================== */
+
+export const MobileMenuHeader = styled(Box)(() => ({
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "flex-end",
+
+  marginBottom: "30px",
+}));
+
+
+/* =====================================
+   MOBILE NAVIGATION LINKS
+===================================== */
+
+export const MobileNavLinks = styled("ul")(() => ({
+  display: "flex",
+  flexDirection: "column",
+
+  gap: "10px",
+
+  margin: 0,
+  padding: 0,
+
+  listStyle: "none",
+}));
+
+
+/* =====================================
+   MOBILE INDIVIDUAL LINKS
+===================================== */
+
+export const MobileNavLink = styled(Link)(() => ({
+  display: "block",
+
+  padding: "14px 16px",
+
+  fontSize: "17px",
+  fontWeight: 500,
+
+  color: "var(--nav-text)",
+  textDecoration: "none",
+
+  borderRadius: "8px",
+
+  transition:
+    "background-color 0.3s ease, color 0.3s ease",
+
+  "&:hover": {
+    color: "var(--nav-hover)",
+    backgroundColor: "rgba(124, 58, 237, 0.08)",
+    textDecoration: "none",
+  },
+}));
+
+/* =====================================
+   MOBILE GET QUOTE CONTAINER
+===================================== */
+
+export const MobileQuoteContainer = styled(Box)(() => ({
+  marginTop: "30px",
+
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "center",
+
+  width: "100%",
+
+  "& button": {
+    display: "flex",
+    width: "100%",
     height: "50px",
     fontSize: "15px",
-  },
-
-  [theme.breakpoints.down("sm")]: {
-    width: "125px",
-    height: "44px",
-    fontSize: "13px",
   },
 }));
